@@ -40,7 +40,19 @@ const $=s=>document.querySelector(s);const safe=s=>s.replaceAll("&","&amp;").rep
 function status(x){return st[x]||"未学习"}function save(){localStorage.setItem(key,JSON.stringify(st));renderProgress();renderModules();renderTopics();renderPractice()}
 function renderProgress(){let n=all.filter(x=>status(x.id)==="已掌握").length,p=Math.round(n/all.length*100);$("#percent").textContent=p+"%";$("#bar").style.width=p+"%";$("#count").textContent=`已掌握 ${n}/${all.length} 个知识点；学习中 ${all.filter(x=>status(x.id)==="学习中").length} 个。`}
 function view(id){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("aside button").forEach(x=>x.classList.toggle("active",x.dataset.view===id||(id==="detail"&&x.dataset.view==="topics")))}
-document.querySelectorAll("aside button").forEach(b=>b.onclick=()=>view(b.dataset.view));
+document.querySelectorAll(".sidebar button[data-view]").forEach(b=>b.onclick=()=>{
+  view(b.dataset.view);
+  document.querySelectorAll(".sidebar button[data-view]").forEach(x=>x.classList.toggle("active",x===b));
+  if(b.dataset.contentType){
+    $("#contentType").value=b.dataset.contentType;
+    $("#libraryHeading").textContent=b.dataset.contentType==="article"?"技术博客":"学习笔记";
+    $("#libraryDescription").textContent=b.dataset.contentType==="article"?"集中浏览技术文章、项目实践和问题解决记录。":"按知识分类整理学习过程、概念解释和实操笔记。";
+    $("#contentSearch").value="";
+    activeTag="all";
+    loadContentLibrary();
+  }
+});
+document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{view(b.dataset.jump);document.querySelectorAll(".sidebar button[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===b.dataset.jump))});
 function renderModules(){$("#modules").innerHTML=M.map(m=>`<article class="module" data-m="${m.id}"><small>MODULE ${m.n}</small><h3>${m.t}</h3><p>${m.d}</p><p>${m.a.filter((x,i)=>status(m.id+"-"+i)==="已掌握").length}/${m.a.length} 已掌握 · ${m.a.length} 个主题</p></article>`).join("");document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{$("#filter").value=b.dataset.m;renderTopics();view("topics")})}
 function renderTopics(){let q=($("#search")?.value||"").toLowerCase(),f=$("#filter")?.value||"all";let a=all.filter(x=>(f==="all"||x.m.id===f)&&(x.t[0]+x.t[1]+x.m.t).toLowerCase().includes(q));$("#topicList").innerHTML=a.map(x=>`<article class="topic" data-open="${x.id}"><div><b>${x.t[0]}</b><p>${x.m.t}</p></div><span class="status ${status(x.id)==="已掌握"?"done":status(x.id)==="学习中"?"learning":""}">${status(x.id)}</span></article>`).join("")||"<p>没有找到匹配内容。</p>";document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>open(b.dataset.open))}
 function open(id){let x=all.find(y=>y.id===id),t=x.t;$("#detailBody").innerHTML=`<article class="detail"><div class="kicker">MODULE ${x.m.n} · ${x.m.t}</div><h2>${t[0]}</h2><p class="intro">${t[1]}</p><section class="part"><h3>为什么要学</h3><p>${t[3]}</p></section><section class="part"><h3>示例与理解</h3><pre class="code">${safe(t[2])}</pre></section><section class="part"><h3>关键提醒</h3><div class="callout">${t[3]}</div></section><div class="quiz"><b>随堂练习</b><p>${t[4]}</p>${t[5].map((o,i)=>`<label class="opt"><input type="radio" name="q" value="${i}"> ${o}</label>`).join("")}<button id="check">提交答案</button><p id="result" class="result"></p></div><div class="actions"><b>学习状态：</b>${["未学习","学习中","已掌握"].map(s=>`<button data-state="${s}" class="${status(id)===s?"sel":""}">${s}</button>`).join("")}</div></article>`;view("detail");$("#check").onclick=()=>{let v=document.querySelector('input[name="q"]:checked');$("#result").textContent=!v?"请先选择答案。":Number(v.value)===t[6]?"回答正确！"+t[7]:"再想一想。"+t[7];$("#result").style.color=v&&Number(v.value)===t[6]?"#16845b":"#a56512"};document.querySelectorAll("[data-state]").forEach(b=>b.onclick=()=>{st[id]=b.dataset.state;save();open(id)})}
@@ -128,4 +140,4 @@ async function loadContentLibrary() {
 $("#contentSearch")?.addEventListener("input",renderContentLibrary);
 $("#contentType")?.addEventListener("change",renderContentLibrary);
 $("#contentCategory")?.addEventListener("change",renderContentLibrary);
-document.querySelector('[data-view="library"]')?.addEventListener("click",loadContentLibrary);
+
