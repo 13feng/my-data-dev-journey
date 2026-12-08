@@ -27,3 +27,7 @@
 .markdown-body hr{border:0;border-top:1px solid #e8edf3;margin:18px 0}
 .load-error{padding:14px;background:#fff8e9;border:1px solid #efdfbd;border-radius:9px;color:#765d32}
 @media(max-width:720px){.library-tools,.content-list{grid-template-columns:1fr}.content-detail{padding:15px}}
+
+
+/* Ensure HTML hidden attribute works with custom grid/flex display rules. */
+[hidden] { display: none !important; }
