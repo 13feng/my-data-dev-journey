@@ -99,7 +99,7 @@ function renderContentLibrary() {
       <div class="content-tags">${(item.tags||[]).map(tag=>'<span>'+escapeHTML(tag)+'</span>').join("")}</div>
       <small>打开全文 →</small>
     </article>`).join("") : "<p>没有找到匹配的笔记或文章。</p>";
-  document.querySelectorAll("[data-content-index]").forEach(card=>card.onclick=()=>showContent(Number(card.dataset.contentIndex)));
+  document.querySelectorAll("[data-content-index]").forEach(card=>card.onclick=()=>{const item=cmsItems[Number(card.dataset.contentIndex)];if(item)location.href="article.html?slug="+encodeURIComponent(item.slug||item.path||item.title)});
   const tags=[...new Set(cmsItems.flatMap(x=>x.tags||[]))].sort();
   $("#contentTags").innerHTML = ['all',...tags].map(tag=>'<button class="'+(activeTag===tag?'active':'')+'" data-tag="'+escapeHTML(tag)+'">'+(tag==="all"?"全部标签":escapeHTML(tag))+'</button>').join("");
   document.querySelectorAll("[data-tag]").forEach(b=>b.onclick=()=>{activeTag=b.dataset.tag;renderContentLibrary()});
