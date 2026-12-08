@@ -1,67 +1,8 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我的数据开发学习之路</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="top">
-  <div class="brand">我的数据开发学习之路</div>
-  <nav><a href="#roadmap">学习路线</a><a href="#database">数据库基础</a><a href="#practice">练习中心</a></nav>
-</header>
-<main>
-  <section class="hero">
-    <p class="eyebrow">从零开始 · 一步一步积累</p>
-    <h1>把学过的知识，变成真正会用的能力。</h1>
-    <p>这里记录我的数据库、SQL、达梦数据库和银行数据平台学习过程。每个知识点都可以展开学习，也可以做题检查自己是否掌握。</p>
-    <div class="stats">
-      <div><strong id="doneCount">5</strong><span>已学知识点</span></div>
-      <div><strong id="totalCount">0</strong><span>知识点总数</span></div>
-      <div><strong id="progressPercent">0%</strong><span>整体进度</span></div>
-    </div>
-  </section>
-
-  <section id="roadmap" class="section">
-    <div class="section-head"><div><p class="eyebrow">MY ROADMAP</p><h2>我的学习路线</h2></div></div>
-    <div class="roadmap">
-      <div class="road done"><span>01</span><div><b>数据库基础</b><small>概念、对象、权限、表结构</small></div><em>学习中</em></div>
-      <div class="road"><span>02</span><div><b>SQL 基础</b><small>查询、筛选、排序、分组</small></div><em>待学习</em></div>
-      <div class="road"><span>03</span><div><b>多表关联</b><small>JOIN、UNION、子查询</small></div><em>待学习</em></div>
-      <div class="road"><span>04</span><div><b>达梦数据库 DM8</b><small>DBeaver、本地练习、常用函数</small></div><em>待学习</em></div>
-      <div class="road"><span>05</span><div><b>存储过程与数据模型</b><small>读懂过程、源表目标表、字段映射</small></div><em>待学习</em></div>
-      <div class="road"><span>06</span><div><b>ETL、跑批与数据装载</b><small>调度流程、dmfldr、Linux 基础</small></div><em>待学习</em></div>
-    </div>
-  </section>
-
-  <section id="database" class="section">
-    <div class="section-head">
-      <div><p class="eyebrow">MODULE 01</p><h2>数据库基础</h2><p class="muted">先把数据库里有哪些对象、它们之间是什么关系弄清楚。</p></div>
-      <span class="pill">第一阶段 · 学习中</span>
-    </div>
-    <div class="learning-layout">
-      <aside class="tree">
-        <div class="tree-title">知识目录 <small>点击分支查看知识点</small></div>
-        <div id="treeRoot"></div>
-      </aside>
-      <article class="lesson" id="lesson">
-        <div class="welcome">
-          <div class="book-icon">📘</div>
-          <h3>从左侧选择一个知识点</h3>
-          <p>每个知识点都有解释、例子和小练习。建议按目录顺序学习。</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="practice" class="section practice-summary">
-    <p class="eyebrow">CHECK YOURSELF</p><h2>练习中心</h2>
-    <p class="muted">做完知识点里的小练习，可以检查理解情况。答错也没关系，先看解析，再试一次。</p>
-    <div class="practice-card"><div><b>数据库基础随堂练习</b><p>题目分布在各个知识点中，点选左侧知识点即可开始练习。</p></div><button id="reviewBtn" class="secondary">复习未掌握知识点</button></div>
-  </section>
-</main>
-<footer>这是个人学习记录网站。公开内容不放公司内部数据、客户信息、账号密码或内网地址。</footer>
-<script src="script.js"></script>
-</body>
-</html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我的数据开发学习之路</title><link rel="stylesheet" href="style.css"></head><body>
+<header><small>MY DATA ENGINEERING JOURNEY</small><h1>我的数据开发学习之路</h1><p>从数据库基础到银行数据开发、达梦迁移、ETL 跑批、Linux 与中间件部署。</p><div class="tags">SQL　·　银行业务　·　DM8　·　ETL　·　Linux / Xshell　·　中间件</div></header>
+<div class="layout"><aside><b>学习导航</b><button data-view="home" class="active">学习总览</button><button data-view="topics">全部知识点</button><button data-view="practice">练习中心</button><button data-view="words">术语词典</button><p class="tip">学习方法：理解概念 → 看业务场景 → 读示例 → 自己解释 → 做练习 → 在安全环境验证。</p></aside>
+<main><section id="home" class="view active"><h2>学习总览</h2><p>课程围绕真实的数据开发工作组织。每个知识点都包含“是什么、为什么、怎么做、常见问题和练习”。</p><div class="progress"><b>学习进度</b><strong id="percent">0%</strong><div class="bar"><i id="bar"></i></div><small id="count"></small></div><div id="modules" class="grid"></div><div class="warning"><b>真实环境安全规则</b><br>只在练习环境运行示例。生产环境的 SQL 更新/删除、服务重启、文件清理、配置修改必须先确认环境、权限、审批、影响范围和回退方案。公开网站不要放公司内部数据、客户信息、服务器地址、账号密码、密钥或真实日志。</div></section>
+<section id="topics" class="view"><h2>全部知识点</h2><div class="filters"><input id="search" placeholder="搜索知识点：JOIN、借据、tail、Tomcat…"><select id="filter"><option value="all">全部模块</option></select></div><div id="topicList"></div></section>
+<section id="detail" class="view"><button id="back">← 返回知识点</button><div id="detailBody"></div></section>
+<section id="practice" class="view"><h2>练习中心</h2><p>选择知识点完成随堂题，并阅读解析。答对一道题不等于完全掌握，试着用自己的话复述原理。</p><div id="practiceList"></div></section>
+<section id="words" class="view"><h2>术语词典</h2><input id="wordSearch" placeholder="搜索术语"><div id="wordList" class="grid"></div></section></main></div><footer>个人学习记录 · 持续更新</footer><script src="script.js"></script></body></html>
