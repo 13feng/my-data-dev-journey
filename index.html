@@ -1,182 +1,67 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="记录数据库、达梦、SQL、存储过程、ETL 和银行数据平台学习过程的个人网站。">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>我的数据开发学习之路</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#home">我的学习小站<span>·</span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="打开导航">☰</button>
-    <nav id="nav">
-      <a href="#about">关于我</a>
-      <a href="#roadmap">学习路线</a>
-      <a href="#practice">实践记录</a>
-      <a href="#notes">学习笔记</a>
-    </nav>
-  </header>
+<header class="top">
+  <div class="brand">我的数据开发学习之路</div>
+  <nav><a href="#roadmap">学习路线</a><a href="#database">数据库基础</a><a href="#practice">练习中心</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">从零开始 · 一步一步积累</p>
+    <h1>把学过的知识，变成真正会用的能力。</h1>
+    <p>这里记录我的数据库、SQL、达梦数据库和银行数据平台学习过程。每个知识点都可以展开学习，也可以做题检查自己是否掌握。</p>
+    <div class="stats">
+      <div><strong id="doneCount">5</strong><span>已学知识点</span></div>
+      <div><strong id="totalCount">0</strong><span>知识点总数</span></div>
+      <div><strong id="progressPercent">0%</strong><span>整体进度</span></div>
+    </div>
+  </section>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow">A LITTLE PROGRESS EVERY DAY</p>
-        <h1>我的数据开发<br><span>学习之路</span></h1>
-        <p class="lead">这里不放空话，主要记录我学过什么、实际做过什么，还有那些一开始没弄明白、后来慢慢搞懂的问题。</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#roadmap">看看我学到哪了</a>
-          <a class="btn secondary" href="#practice">看看实践记录</a>
+  <section id="roadmap" class="section">
+    <div class="section-head"><div><p class="eyebrow">MY ROADMAP</p><h2>我的学习路线</h2></div></div>
+    <div class="roadmap">
+      <div class="road done"><span>01</span><div><b>数据库基础</b><small>概念、对象、权限、表结构</small></div><em>学习中</em></div>
+      <div class="road"><span>02</span><div><b>SQL 基础</b><small>查询、筛选、排序、分组</small></div><em>待学习</em></div>
+      <div class="road"><span>03</span><div><b>多表关联</b><small>JOIN、UNION、子查询</small></div><em>待学习</em></div>
+      <div class="road"><span>04</span><div><b>达梦数据库 DM8</b><small>DBeaver、本地练习、常用函数</small></div><em>待学习</em></div>
+      <div class="road"><span>05</span><div><b>存储过程与数据模型</b><small>读懂过程、源表目标表、字段映射</small></div><em>待学习</em></div>
+      <div class="road"><span>06</span><div><b>ETL、跑批与数据装载</b><small>调度流程、dmfldr、Linux 基础</small></div><em>待学习</em></div>
+    </div>
+  </section>
+
+  <section id="database" class="section">
+    <div class="section-head">
+      <div><p class="eyebrow">MODULE 01</p><h2>数据库基础</h2><p class="muted">先把数据库里有哪些对象、它们之间是什么关系弄清楚。</p></div>
+      <span class="pill">第一阶段 · 学习中</span>
+    </div>
+    <div class="learning-layout">
+      <aside class="tree">
+        <div class="tree-title">知识目录 <small>点击分支查看知识点</small></div>
+        <div id="treeRoot"></div>
+      </aside>
+      <article class="lesson" id="lesson">
+        <div class="welcome">
+          <div class="book-icon">📘</div>
+          <h3>从左侧选择一个知识点</h3>
+          <p>每个知识点都有解释、例子和小练习。建议按目录顺序学习。</p>
         </div>
-      </div>
-      <div class="hero-card">
-        <div class="terminal-head"><i></i><i></i><i></i><span>learning.log</span></div>
-        <div class="terminal-body">
-          <p><b>$</b> 当前学习方向</p>
-          <p class="terminal-highlight">数据库基础 → 达梦 DM8</p>
-          <p class="terminal-highlight">SQL → 存储过程 → ETL 跑批</p>
-          <p class="terminal-muted">一步一步来，先弄懂，再动手。</p>
-          <div class="mini-progress"><span style="width:48%"></span></div>
-          <small>学习记录持续更新中</small>
-        </div>
-      </div>
-    </section>
+      </article>
+    </div>
+  </section>
 
-    <section class="section about" id="about">
-      <div class="section-title">
-        <p class="eyebrow">ABOUT</p>
-        <h2>先简单介绍一下</h2>
-      </div>
-      <div class="about-card">
-        <div class="avatar">DEV</div>
-        <div>
-          <h3>一个正在学习数据开发的人</h3>
-          <p>目前主要围绕银行数据平台相关工作学习，平时接触比较多的是数据库、SQL、达梦存储过程、数据表映射和跑批流程。</p>
-          <p>我不打算把自己写成什么技术大牛。会的就写会了，正在学的就写正在学。希望把每天遇到的问题都积累下来，慢慢形成自己的知识库。</p>
-          <div class="tags"><span>SQL</span><span>达梦 DM8</span><span>DBeaver</span><span>ETL</span><span>数据仓库</span><span>Linux</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="roadmap">
-      <div class="section-title">
-        <p class="eyebrow">MY ROADMAP</p>
-        <h2>我现在学到哪一步了</h2>
-        <p class="section-desc">按自己的实际学习情况整理，后面学到新内容再继续补充。</p>
-      </div>
-      <div class="roadmap">
-        <article class="road-item done">
-          <div class="road-marker">✓</div>
-          <div class="road-content">
-            <div class="road-meta"><span class="status done-label">学过了</span><span>第一步</span></div>
-            <h3>数据库基础</h3>
-            <p>先把数据库、用户、Schema、表、字段、数据这些概念弄清楚，再开始看 SQL。</p>
-            <div class="tags"><span>数据库对象</span><span>用户和权限</span><span>表结构</span></div>
-          </div>
-        </article>
-        <article class="road-item done">
-          <div class="road-marker">✓</div>
-          <div class="road-content">
-            <div class="road-meta"><span class="status done-label">动手实践过</span><span>第二步</span></div>
-            <h3>达梦 DM8 和 DBeaver</h3>
-            <p>在本地安装和连接 DM8，使用 DBeaver 查看表、执行 SQL，也开始练习建表和数据查询。</p>
-            <div class="tags"><span>DM8</span><span>DBeaver</span><span>DDL / DML</span></div>
-          </div>
-        </article>
-        <article class="road-item current">
-          <div class="road-marker">3</div>
-          <div class="road-content">
-            <div class="road-meta"><span class="status current-label">正在学习</span><span>第三步</span></div>
-            <h3>SQL 和存储过程</h3>
-            <p>从简单查询开始，逐步看懂 SELECT、JOIN、CASE WHEN、COALESCE、INSERT SELECT，以及存储过程的整体结构。</p>
-            <div class="tags"><span>SQL 查询</span><span>表关联</span><span>存储过程</span><span>数据核对</span></div>
-          </div>
-        </article>
-        <article class="road-item current">
-          <div class="road-marker">4</div>
-          <div class="road-content">
-            <div class="road-meta"><span class="status current-label">正在学习</span><span>第四步</span></div>
-            <h3>银行数据平台和模型映射</h3>
-            <p>结合项目里的新旧表、字段映射和新增模型，练习找出一个存储过程读取哪些表、最后写入哪张表。</p>
-            <div class="tags"><span>源表与目标表</span><span>字段映射</span><span>新增模型</span></div>
-          </div>
-        </article>
-        <article class="road-item next">
-          <div class="road-marker">5</div>
-          <div class="road-content">
-            <div class="road-meta"><span class="status next-label">继续学习</span><span>第五步</span></div>
-            <h3>ETL 和跑批流程</h3>
-            <p>把任务、动作、流程和存储过程串起来，弄清楚数据从哪里来、什么时候处理、失败后怎么看。</p>
-            <div class="tags"><span>FLOWA</span><span>FLOWB</span><span>任务调度</span><span>日志</span></div>
-          </div>
-        </article>
-        <article class="road-item next">
-          <div class="road-marker">6</div>
-          <div class="road-content">
-            <div class="road-meta"><span class="status next-label">继续学习</span><span>第六步</span></div>
-            <h3>dmfldr 数据装载和 Linux 操作</h3>
-            <p>练习认识 CTL、DEL、DDL、OK 文件，掌握基本导入步骤，以及通过命令和日志定位常见问题。</p>
-            <div class="tags"><span>dmfldr</span><span>CTL / DEL</span><span>MobaXterm</span><span>Linux</span></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section practice-section" id="practice">
-      <div class="section-title">
-        <p class="eyebrow">PRACTICE</p>
-        <h2>最近在做的实践</h2>
-        <p class="section-desc">不只记概念，也把实际遇到的事情记下来。</p>
-      </div>
-      <div class="cards">
-        <article class="info-card">
-          <div class="card-number">01</div>
-          <h3>达梦存储过程学习</h3>
-          <p>按跑批顺序逐个看存储过程，先找目标表，再找源表，最后梳理中间的关联和处理逻辑。</p>
-          <span class="card-foot">重点：读懂 SQL 的数据流向</span>
-        </article>
-        <article class="info-card">
-          <div class="card-number">02</div>
-          <h3>新旧表和字段映射</h3>
-          <p>对照新旧模型，确认字段从哪里来、对应关系是什么，遇到 NULL、重复记录时先查清原因。</p>
-          <span class="card-foot">重点：数据口径和对应关系</span>
-        </article>
-        <article class="info-card">
-          <div class="card-number">03</div>
-          <h3>dmfldr 本地模拟</h3>
-          <p>用本地 DM8 练习把 DEL 文件导入空表，逐步认识控制文件、数据文件和导入结果。</p>
-          <span class="card-foot">重点：先在本地练熟操作</span>
-        </article>
-      </div>
-      <div class="notice"><strong>说明：</strong>这里展示的是经过整理的学习方向和实践内容。涉及公司、客户、服务器、账号和内部数据的内容不会放到公开网站。</div>
-    </section>
-
-    <section class="section notes-section" id="notes">
-      <div class="section-title">
-        <p class="eyebrow">NOTES</p>
-        <h2>给自己留的几个提醒</h2>
-      </div>
-      <div class="note-list">
-        <div><span>01</span><p>看存储过程时，先找 INSERT INTO，确认最后写哪张表。</p></div>
-        <div><span>02</span><p>再看 FROM 和 JOIN，弄清楚数据来自哪些表。</p></div>
-        <div><span>03</span><p>遇到 NULL、重复数据，不急着改 SQL，先查清楚为什么。</p></div>
-        <div><span>04</span><p>跑批不要只看一个存储过程，要把前后任务连起来看。</p></div>
-        <div><span>05</span><p>不懂的地方先做小实验，在本地验证后再总结。</p></div>
-      </div>
-    </section>
-
-    <section class="closing">
-      <p class="eyebrow">KEEP GOING</p>
-      <h2>每天弄懂一点，慢慢就能串起来。</h2>
-      <p>这个网站会跟着我的学习进度一起更新。</p>
-    </section>
-  </main>
-
-  <footer>
-    <span>我的数据开发学习之路</span>
-    <span>持续学习 · 持续记录</span>
-  </footer>
-  <script src="script.js"></script>
+  <section id="practice" class="section practice-summary">
+    <p class="eyebrow">CHECK YOURSELF</p><h2>练习中心</h2>
+    <p class="muted">做完知识点里的小练习，可以检查理解情况。答错也没关系，先看解析，再试一次。</p>
+    <div class="practice-card"><div><b>数据库基础随堂练习</b><p>题目分布在各个知识点中，点选左侧知识点即可开始练习。</p></div><button id="reviewBtn" class="secondary">复习未掌握知识点</button></div>
+  </section>
+</main>
+<footer>这是个人学习记录网站。公开内容不放公司内部数据、客户信息、账号密码或内网地址。</footer>
+<script src="script.js"></script>
 </body>
 </html>
