@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "description": "个人技术博客与在线学习笔记的统一知识分类。新增内容时优先选择已有分类，避免同一主题出现多个近义名称。",
+  "categories": [
+    {
+      "id": "database",
+      "name": "数据库基础",
+      "description": "关系型数据库通用知识与 SQL 基础。",
+      "children": [
+        {"id": "database-sql", "name": "SQL 基础", "description": "SELECT、WHERE、JOIN、GROUP BY、子查询等。"},
+        {"id": "database-model", "name": "数据库对象与设计", "description": "数据库、用户、模式、表、字段、视图、索引与约束。"},
+        {"id": "database-principle", "name": "数据库原理", "description": "事务、锁、执行计划、存储与权限。"}
+      ]
+    },
+    {
+      "id": "dm8",
+      "name": "达梦数据库 DM8",
+      "description": "达梦数据库的使用、迁移、开发与运维。",
+      "children": [
+        {"id": "dm8-basic", "name": "DM8 基础操作", "description": "安装、实例、用户、模式、连接与工具。"},
+        {"id": "dm8-sql", "name": "达梦 SQL", "description": "达梦 SQL 语法、函数、日期处理与兼容性。"},
+        {"id": "dm8-procedure", "name": "存储过程", "description": "过程结构、游标、异常处理、调试与迁移。"},
+        {"id": "dm8-load", "name": "数据装载与迁移", "description": "dmfldr、数据导入导出、DB2 到 DM 迁移。"},
+        {"id": "dm8-troubleshooting", "name": "问题排查", "description": "报错分析、数据类型、性能与连接问题。"}
+      ]
+    },
+    {
+      "id": "banking",
+      "name": "银行业务与数据平台",
+      "description": "理解银行业务概念、数据模型与数据流转。",
+      "children": [
+        {"id": "banking-credit", "name": "信贷业务", "description": "客户、合同、借据、额度、担保等业务概念。"},
+        {"id": "banking-customer", "name": "客户与账户", "description": "客户信息、证件、账户及客户号映射。"},
+        {"id": "banking-model", "name": "数据模型与表关系", "description": "源表、目标表、字段映射、主键与关联关系。"},
+        {"id": "banking-batch", "name": "跑批与调度流程", "description": "批量流程、任务依赖、调度和执行日志。"}
+      ]
+    },
+    {
+      "id": "data-engineering",
+      "name": "数据开发与 ETL",
+      "description": "数据抽取、转换、装载与质量管理。",
+      "children": [
+        {"id": "etl-process", "name": "ETL 流程", "description": "抽取、清洗、转换、装载与分层处理。"},
+        {"id": "etl-quality", "name": "数据质量", "description": "空值、重复、对账、校验与异常数据处理。"},
+        {"id": "etl-tools", "name": "数据开发工具", "description": "Kettle、调度平台及相关开发工具。"}
+      ]
+    },
+    {
+      "id": "linux-tools",
+      "name": "Linux 与远程工具",
+      "description": "Linux 命令行、远程连接与文件传输。",
+      "children": [
+        {"id": "linux-basic", "name": "Linux 基础命令", "description": "目录、文件、权限、进程、服务与日志。"},
+        {"id": "linux-shell", "name": "Shell 脚本", "description": "变量、条件、循环、管道与自动化脚本。"},
+        {"id": "remote-tools", "name": "Xshell 与 MobaXterm", "description": "连接配置、会话管理、终端与文件传输。"}
+      ]
+    },
+    {
+      "id": "middleware",
+      "name": "中间件与部署",
+      "description": "常见中间件的原理、安装、配置与故障排查。",
+      "children": [
+        {"id": "middleware-nginx", "name": "Nginx", "description": "反向代理、负载均衡、静态资源与配置。"},
+        {"id": "middleware-tomcat", "name": "Tomcat", "description": "Java Web 容器、部署、日志与调优。"},
+        {"id": "middleware-redis", "name": "Redis", "description": "数据结构、缓存、持久化与常见问题。"},
+        {"id": "middleware-deploy", "name": "应用部署与排错", "description": "环境准备、配置管理、启动、验证与回滚。"}
+      ]
+    },
+    {
+      "id": "learning-method",
+      "name": "学习方法与知识管理",
+      "description": "学习路线、笔记规范、复盘与知识整理。",
+      "children": [
+        {"id": "learning-notes", "name": "笔记方法", "description": "笔记模板、摘要、标签与知识组织。"},
+        {"id": "learning-roadmap", "name": "学习路线", "description": "阶段目标、学习计划与进度复盘。"}
+      ]
+    }
+  ],
+  "legacy_category_mapping": {
+    "SQL 基础": "database-sql",
+    "学习方法": "learning-notes",
+    "学习记录": "learning-roadmap"
+  }
+}
