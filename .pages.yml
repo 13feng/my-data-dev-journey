@@ -1,0 +1,70 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: articles
+    label: 技术博客
+    type: collection
+    path: articles
+    filename: "{year}-{month}-{day}-{title}.md"
+    view:
+      fields: [title, date, category]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 文章标题
+        type: string
+        required: true
+      - name: date
+        label: 发布日期
+        type: date
+      - name: category
+        label: 分类
+        type: string
+      - name: summary
+        label: 摘要
+        type: text
+      - name: tags
+        label: 标签
+        type: text
+      - name: body
+        label: 正文
+        type: rich-text
+
+  - name: notes
+    label: 在线学习笔记
+    type: collection
+    path: notes
+    filename: "{title}.md"
+    view:
+      fields: [title, category, updated]
+      primary: title
+    fields:
+      - name: title
+        label: 笔记标题
+        type: string
+        required: true
+      - name: category
+        label: 知识分类
+        type: string
+      - name: updated
+        label: 更新日期
+        type: date
+      - name: summary
+        label: 笔记摘要
+        type: text
+      - name: tags
+        label: 标签
+        type: text
+      - name: body
+        label: 笔记正文
+        type: rich-text
+
+settings:
+  content:
+    merge: true

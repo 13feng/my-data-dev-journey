@@ -1,0 +1,102 @@
+name: Build learning content index
+
+on:
+  push:
+    branches:
+      - main
+      - backup-before-blog-upgrade-20261208
+    paths:
+      - "notes/**"
+      - "articles/**"
+      - ".github/workflows/build-content-index.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Generate content index
+        run: |
+          python3 <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          def parse_markdown(path, kind):
+              raw = path.read_text(encoding="utf-8")
+              metadata = {}
+              body = raw
+              if raw.startswith("---\n"):
+                  parts = raw.split("---", 2)
+                  if len(parts) == 3:
+                      front = parts[1]
+                      body = parts[2].lstrip("\n")
+                      lines = front.splitlines()
+                      current_key = None
+                      block_lines = []
+                      for line in lines:
+                          if line.startswith(" ") and current_key:
+                              block_lines.append(line.strip())
+                              metadata[current_key] = " ".join(block_lines).strip()
+                              continue
+                          match = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
+                          if not match:
+                              continue
+                          current_key, value = match.groups()
+                          if value in (">-", "|", ">"):
+                              block_lines = []
+                              metadata[current_key] = ""
+                          else:
+                              metadata[current_key] = value.strip().strip('"').strip("'")
+                              block_lines = []
+
+              tags = metadata.get("tags", "")
+              if isinstance(tags, str):
+                  tags = tags.strip().strip("[]")
+                  tags = [x.strip().strip('"').strip("'") for x in tags.split(",") if x.strip()]
+
+              return {
+                  "type": kind,
+                  "title": metadata.get("title") or path.stem,
+                  "category": metadata.get("category", ""),
+                  "date": metadata.get("date") or metadata.get("updated", ""),
+                  "summary": metadata.get("summary", ""),
+                  "tags": tags,
+                  "body": body.strip(),
+                  "path": str(path),
+                  "slug": path.stem
+              }
+
+          items = []
+          for folder, kind in (("notes", "note"), ("articles", "article")):
+              root = Path(folder)
+              if root.exists():
+                  for file in sorted(root.rglob("*.md")):
+                      items.append(parse_markdown(file, kind))
+
+          Path("content-index.json").write_text(
+              json.dumps(items, ensure_ascii=False, indent=2),
+              encoding="utf-8"
+          )
+          print(f"Generated index for {len(items)} Markdown files.")
+          PY
+
+      - name: Commit generated index
+        run: |
+          if git diff --quiet -- content-index.json; then
+            echo "Content index is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content-index.json
+          git commit -m "Build content index"
+          git push
