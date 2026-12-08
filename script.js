@@ -47,3 +47,85 @@ function open(id){let x=all.find(y=>y.id===id),t=x.t;$("#detailBody").innerHTML=
 function renderPractice(){$("#practiceList").innerHTML=all.map(x=>`<article class="practice"><div><b>${x.t[0]}</b><small>${x.m.t}</small></div><button data-go="${x.id}">开始练习</button></article>`).join("");document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>open(b.dataset.go))}
 function renderWords(){let q=($("#wordSearch").value||"").toLowerCase();$("#wordList").innerHTML=words.filter(w=>(w[0]+w[1]).toLowerCase().includes(q)).map(w=>`<article class="word"><b>${w[0]}</b><p>${w[1]}</p></article>`).join("")}
 $("#search").oninput=renderTopics;$("#filter").innerHTML+=[...M].map(m=>`<option value="${m.id}">${m.t}</option>`).join("");$("#filter").onchange=renderTopics;$("#back").onclick=()=>view("topics");$("#wordSearch").oninput=renderWords;renderProgress();renderModules();renderTopics();renderPractice();renderWords();
+
+// ===== CMS Markdown content library =====
+let cmsItems = [];
+let activeTag = "all";
+const escapeHTML = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+function renderMarkdown(source) {
+  const lines = String(source || "").split(/\r?\n/);
+  let html = "", inCode = false, code = [], list = [];
+  const inline = s => escapeHTML(s)
+    .replace(/\x60([^\x60]+)\x60/g,"<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g,"<em>$1</em>");
+  const closeList = () => { if (list.length) { html += "<ul>" + list.map(x=>"<li>"+inline(x)+"</li>").join("") + "</ul>"; list=[]; } };
+  for (const line of lines) {
+    if (line.trim().startsWith("```")) {
+      closeList();
+      if (inCode) { html += "<pre><code>"+escapeHTML(code.join("\n"))+"</code></pre>"; code=[]; inCode=false; }
+      else inCode=true;
+      continue;
+    }
+    if (inCode) { code.push(line); continue; }
+    const s=line.trim();
+    if (!s) { closeList(); continue; }
+    if (/^[-*]\s+/.test(s)) { list.push(s.replace(/^[-*]\s+/,"")); continue; }
+    closeList();
+    const h=s.match(/^(#{1,4})\s+(.+)$/);
+    if (h) { const n=h[1].length; html += "<h"+n+">"+inline(h[2])+"</h"+n+">"; }
+    else if (/^---+$/.test(s)) html += "<hr>";
+    else html += "<p>"+inline(s)+"</p>";
+  }
+  closeList();
+  if (inCode) html += "<pre><code>"+escapeHTML(code.join("\n"))+"</code></pre>";
+  return html;
+}
+function renderContentLibrary() {
+  const query = ($("#contentSearch")?.value || "").trim().toLowerCase();
+  const type = $("#contentType")?.value || "all";
+  const category = $("#contentCategory")?.value || "all";
+  const filtered = cmsItems.filter(item =>
+    (type==="all" || item.type===type) &&
+    (category==="all" || item.category===category) &&
+    (activeTag==="all" || (item.tags||[]).includes(activeTag)) &&
+    [item.title,item.summary,item.category,item.body,(item.tags||[]).join(" ")].join(" ").toLowerCase().includes(query)
+  );
+  $("#contentList").innerHTML = filtered.length ? filtered.map((item,index)=>`
+    <article class="content-card" data-content-index="${cmsItems.indexOf(item)}">
+      <div class="content-meta">${item.type==="note"?"学习笔记":"技术博客"} · ${escapeHTML(item.category||"未分类")} · ${escapeHTML(item.date||"")}</div>
+      <h3>${escapeHTML(item.title)}</h3>
+      <p>${escapeHTML(item.summary||"暂无摘要")}</p>
+      <div class="content-tags">${(item.tags||[]).map(tag=>'<span>'+escapeHTML(tag)+'</span>').join("")}</div>
+      <small>打开全文 →</small>
+    </article>`).join("") : "<p>没有找到匹配的笔记或文章。</p>";
+  document.querySelectorAll("[data-content-index]").forEach(card=>card.onclick=()=>showContent(Number(card.dataset.contentIndex)));
+  const tags=[...new Set(cmsItems.flatMap(x=>x.tags||[]))].sort();
+  $("#contentTags").innerHTML = ['all',...tags].map(tag=>'<button class="'+(activeTag===tag?'active':'')+'" data-tag="'+escapeHTML(tag)+'">'+(tag==="all"?"全部标签":escapeHTML(tag))+'</button>').join("");
+  document.querySelectorAll("[data-tag]").forEach(b=>b.onclick=()=>{activeTag=b.dataset.tag;renderContentLibrary()});
+}
+function showContent(index) {
+  const item=cmsItems[index]; if(!item) return;
+  $("#contentList").hidden=true; $("#contentTags").hidden=true;
+  $("#contentSearch").parentElement.hidden=true; $("#contentDetail").hidden=false;
+  $("#contentBody").innerHTML='<div class="content-meta">'+(item.type==="note"?"学习笔记":"技术博客")+' · '+escapeHTML(item.category||"未分类")+' · '+escapeHTML(item.date||"")+'</div><h2>'+escapeHTML(item.title)+'</h2><p class="content-summary">'+escapeHTML(item.summary||"")+'</p><div class="content-tags">'+(item.tags||[]).map(t=>'<span>'+escapeHTML(t)+'</span>').join("")+'</div><div class="markdown-body">'+renderMarkdown(item.body)+'</div>';
+  $("#contentBack").onclick=()=>{$("#contentDetail").hidden=true;$("#contentList").hidden=false;$("#contentTags").hidden=false;$("#contentSearch").parentElement.hidden=false};
+}
+async function loadContentLibrary() {
+  const list=$("#contentList");
+  try {
+    const response=await fetch("content-index.json?v="+Date.now(),{cache:"no-store"});
+    if(!response.ok) throw new Error("HTTP "+response.status);
+    cmsItems=await response.json();
+    const categories=[...new Set(cmsItems.map(x=>x.category).filter(Boolean))].sort();
+    $("#contentCategory").innerHTML='<option value="all">全部分类</option>'+categories.map(c=>'<option value="'+escapeHTML(c)+'">'+escapeHTML(c)+'</option>').join("");
+    list.innerHTML=cmsItems.length?"":"<p>目前还没有发布笔记或文章。</p>";
+    renderContentLibrary();
+  } catch(error) {
+    list.innerHTML='<p class="load-error">暂时无法读取内容索引。请稍后刷新；如果刚新增笔记，GitHub Actions 可能还在生成索引。</p>';
+  }
+}
+$("#contentSearch")?.addEventListener("input",renderContentLibrary);
+$("#contentType")?.addEventListener("change",renderContentLibrary);
+$("#contentCategory")?.addEventListener("change",renderContentLibrary);
+document.querySelector('[data-view="library"]')?.addEventListener("click",loadContentLibrary);
