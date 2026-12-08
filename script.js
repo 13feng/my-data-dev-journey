@@ -129,7 +129,21 @@ async function loadContentLibrary() {
     const response=await fetch("content-index.json?v="+Date.now(),{cache:"no-store"});
     if(!response.ok) throw new Error("HTTP "+response.status);
     cmsItems=await response.json();
-    const categories=[...new Set(cmsItems.map(x=>x.category).filter(Boolean))].sort();
+    let taxonomyCategories=[];
+    try {
+      const taxonomyResponse=await fetch("knowledge-categories.json?v="+Date.now(),{cache:"no-store"});
+      if(taxonomyResponse.ok) {
+        const taxonomy=await taxonomyResponse.json();
+        taxonomyCategories=(taxonomy.categories||[]).flatMap(group=>[
+          group.name,
+          ...(group.children||[]).map(child=>child.name)
+        ]);
+      }
+    } catch(taxonomyError) {
+      console.warn("知识分类配置暂时不可用，使用内容中已有分类。",taxonomyError);
+    }
+    const existingCategories=cmsItems.map(x=>x.category).filter(Boolean);
+    const categories=[...new Set([...taxonomyCategories,...existingCategories])];
     $("#contentCategory").innerHTML='<option value="all">全部分类</option>'+categories.map(c=>'<option value="'+escapeHTML(c)+'">'+escapeHTML(c)+'</option>').join("");
     list.innerHTML=cmsItems.length?"":"<p>目前还没有发布笔记或文章。</p>";
     renderContentLibrary();
