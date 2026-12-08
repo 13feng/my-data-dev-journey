@@ -33,12 +33,11 @@ jobs:
               raw = path.read_text(encoding="utf-8")
               metadata = {}
               body = raw
-
-              if raw.startswith("---\\n"):
+              if raw.startswith("---\n"):
                   parts = raw.split("---", 2)
                   if len(parts) == 3:
                       front = parts[1]
-                      body = parts[2].lstrip("\\n")
+                      body = parts[2].lstrip("\n")
                       lines = front.splitlines()
                       current_key = None
                       block_lines = []
@@ -47,7 +46,7 @@ jobs:
                               block_lines.append(line.strip())
                               metadata[current_key] = " ".join(block_lines).strip()
                               continue
-                          match = re.match(r"^([A-Za-z0-9_-]+):\\s*(.*)$", line)
+                          match = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
                           if not match:
                               continue
                           current_key, value = match.groups()
@@ -62,6 +61,7 @@ jobs:
               if isinstance(tags, str):
                   tags = tags.strip().strip("[]")
                   tags = [x.strip().strip('"').strip("'") for x in tags.split(",") if x.strip()]
+
               return {
                   "type": kind,
                   "title": metadata.get("title") or path.stem,
@@ -70,7 +70,7 @@ jobs:
                   "summary": metadata.get("summary", ""),
                   "tags": tags,
                   "body": body.strip(),
-                  "path": str(path).replace("\\\\", "/"),
+                  "path": str(path),
                   "slug": path.stem
               }
 
