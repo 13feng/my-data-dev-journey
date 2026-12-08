@@ -5,8 +5,8 @@ on:
     branches:
       - backup-before-blog-upgrade-20261208
     paths:
-      - "notes/**/*.md"
-      - "articles/**/*.md"
+      - "notes/**"
+      - "articles/**"
       - ".github/workflows/build-content-index.yml"
   workflow_dispatch:
 
