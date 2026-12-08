@@ -3,6 +3,7 @@ name: Build learning content index
 on:
   push:
     branches:
+      - main
       - backup-before-blog-upgrade-20261208
     paths:
       - "notes/**"
@@ -20,7 +21,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: backup-before-blog-upgrade-20261208
+          ref: ${{ github.ref }}
 
       - name: Generate content index
         run: |
