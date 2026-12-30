@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2026 年个人学习年记，记录 SQL、数据库、银行数据报表、Linux 与个人知识库建设。">
+  <meta name="theme-color" content="#14243d">
+  <title>2026 学习年记 · 个人技术空间</title>
+  <style>
+    :root{--ink:#17263e;--muted:#68778d;--line:#e4eaf2;--blue:#2563eb;--bg:#f4f7fb;--card:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+    a{color:inherit;text-decoration:none}.top{background:#14243d;color:#fff;padding:22px max(22px,calc((100% - 1120px)/2))}
+    .topnav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.04em}.topnav a:last-child{color:#c9d8f2}
+    main{max-width:1120px;margin:34px auto;padding:0 22px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--blue)}
+    h1{font-size:clamp(32px,5vw,54px);line-height:1.12;margin:8px 0 14px}.lead{color:var(--muted);max-width:760px;margin:0}
+    .hero{background:linear-gradient(135deg,#eaf2ff,#fff 60%,#edf9f5);border:1px solid #dce7f6;border-radius:24px;padding:34px;margin:22px 0 30px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.stat{background:#ffffffc9;border:1px solid #e3eaf4;border-radius:14px;padding:14px}.stat b{display:block;font-size:23px}.stat span{font-size:13px;color:var(--muted)}
+    .section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 14px}.section-title h2{margin:0;font-size:23px}.section-title p{margin:0;color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 20px #18365c08}.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--muted)}.tag{display:inline-block;background:#edf3ff;color:#2457b7;border-radius:99px;padding:3px 9px;font-size:12px;margin:0 5px 8px 0}
+    .timeline{border-left:2px solid #d7e3f5;margin:8px 0 0 8px;padding-left:24px}.event{position:relative;margin:0 0 22px}.event:before{content:"";position:absolute;left:-32px;top:8px;width:13px;height:13px;background:var(--blue);border:3px solid #e8f0ff;border-radius:50%}.date{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.06em}.event h3{margin:3px 0 5px}.event p{margin:0;color:var(--muted)}
+    .note{background:#fff8e8;border:1px solid #f4e3b9;border-radius:16px;padding:16px;color:#76541b;margin-top:24px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{display:inline-block;border-radius:12px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:700}.btn.secondary{background:#e9eef6;color:#24354e}
+    footer{text-align:center;color:var(--muted);padding:34px 16px;font-size:13px}
+    @media(max-width:700px){main{margin:20px auto}.hero{padding:23px}.stats,.grid{grid-template-columns:1fr}.section-title{display:block}.section-title p{margin-top:5px}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="topnav"><a class="brand" href="index.html">个人技术空间 / MY LEARNING JOURNEY</a><a href="index.html">← 返回学习主页</a></div></header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">MY 2026 LEARNING YEAR</div>
+      <h1>把每一次弄懂，<br>都变成下一次进步。</h1>
+      <p class="lead">这里记录 2026 年的学习主题、实践经历和阶段性心得。不是成绩单，而是一份可以持续补充的成长档案。</p>
+      <div class="stats">
+        <div class="stat"><b>SQL</b><span>从基础查询开始练习</span></div>
+        <div class="stat"><b>DM8</b><span>数据库操作与迁移理解</span></div>
+        <div class="stat"><b>Blog</b><span>搭建自己的知识沉淀空间</span></div>
+      </div>
+      <div class="actions"><a class="btn" href="index.html">进入知识库</a><a class="btn secondary" href="sticker-studio.html">去贴纸工坊</a></div>
+    </section>
+
+    <div class="section-title"><div><h2>今年的学习主线</h2><p>把零散知识串成能用于实际工作的能力</p></div></div>
+    <section class="grid">
+      <article class="card"><span class="tag">01 · 数据库</span><h3>SQL 与数据库基础</h3><p>理解数据库、用户、模式、表、字段和记录；练习 SELECT、WHERE、IN、JOIN、GROUP BY、NULL 与 CASE WHEN，逐步从读 SQL 转向自己写查询。</p></article>
+      <article class="card"><span class="tag">02 · 数据开发</span><h3>达梦 DM8 与数据迁移</h3><p>学习 DBeaver 连接和查询、DM8 本地环境、存储过程阅读、DB2 与 DM8 差异、日期转换、临时表及 dmfldr 数据装载。</p></article>
+      <article class="card"><span class="tag">03 · 银行业务</span><h3>银行数据报表开发</h3><p>围绕客户、账户、合同、借据、余额、数据日期、数据仓库分层、ETL、报表指标和数据核验建立知识框架。</p></article>
+      <article class="card"><span class="tag">04 · 工程工具</span><h3>Linux、Shell 与运行环境</h3><p>把 Linux 命令、Xshell、MobaXterm、文件与日志查看、批处理和中间件部署作为后续技术拓展方向。</p></article>
+      <article class="card"><span class="tag">05 · 长期积累</span><h3>个人技术博客</h3><p>基于 GitHub Pages 建设个人技术博客与在线学习笔记，保留原有内容，逐步加入分类、搜索、文章阅读和学习进度。</p></article>
+      <article class="card"><span class="tag">06 · 动手实践</span><h3>本地工具与数字生活</h3><p>练习本地服务启动、电脑文件整理、家庭网络规划和软件配置。每次动手前先确认环境、影响范围和回退方法。</p></article>
+    </section>
+
+    <div class="section-title"><div><h2>学习时间线</h2><p>按已经记录的阶段性节点整理，可继续添加新的月份和事件</p></div></div>
+    <section class="timeline">
+      <article class="event"><div class="date">2026 · 12 · 08</div><h3>开始建设个人技术博客与在线笔记系统</h3><p>确定保留原有 GitHub Pages 网站，逐步完善知识分类、独立文章页、搜索、标签和在线内容管理。</p></article>
+      <article class="event"><div class="date">2026 · 12 · 11</div><h3>明确银行数据报表工程师学习方向</h3><p>把 SQL、银行业务、Linux 和实际报表开发串成长期学习路线，开始重视练习与业务场景。</p></article>
+      <article class="event"><div class="date">2026 · 12 · 15</div><h3>把 SQL 练习变成日常任务</h3><p>希望通过专门的练习网站和实战题巩固查询语句，不只看答案，还要理解每个子句的作用。</p></article>
+      <article class="event"><div class="date">2026 · 12 · 21—23</div><h3>继续动手解决本地环境与家庭网络问题</h3><p>折腾本地服务、程序进程、点播源配置和家庭千兆网络；逐渐形成先检查、再操作的习惯。</p></article>
+      <article class="event"><div class="date">2026 · 12 · 30</div><h3>把学习记录和创意工具放进同一个个人空间</h3><p>计划增加年度学习年记和贴纸工坊，让知识记录、复习和创作都能在一个网站里完成。</p></article>
+    </section>
+
+    <div class="section-title"><div><h2>下一步学习清单</h2><p>把计划拆成可以逐项完成的小任务</p></div></div>
+    <section class="grid">
+      <article class="card"><h3>SQL 基础到进阶</h3><p>完成 SELECT、WHERE、JOIN、GROUP BY、子查询、CTE、窗口函数练习；每道题记录错因。</p></article>
+      <article class="card"><h3>数据库与 DM8</h3><p>练习表结构查看、字段类型、索引、事务、临时表、存储过程阅读和数据装载验证。</p></article>
+      <article class="card"><h3>银行报表业务</h3><p>每个指标先解释业务口径，再确认表粒度、来源字段、关联关系、计算逻辑和核对方法。</p></article>
+      <article class="card"><h3>Linux 与 Shell</h3><p>从 pwd、ls、cd、grep、tail、find、ps 等只读命令开始，再学习脚本变量、判断、循环和日志。</p></article>
+    </section>
+
+    <div class="note"><strong>公开发布提醒：</strong>这个网站是公开页面。只放经过脱敏的学习笔记和虚构示例，不上传公司内部表结构、客户数据、生产 SQL、真实服务器地址、账号、密码或密钥。</div>
+  </main>
+  <footer>个人技术空间 · 2026 学习年记 · 持续记录，持续进步</footer>
+</body>
+</html>
